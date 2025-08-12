@@ -1,0 +1,74 @@
+<div class="container mt-2">
+  <div class="row">
+    <div class="col-lg-6 col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="text-left">List years with multiple winners</h1>
+          <app-table
+            [headers]="[
+              { key: 'year', label: 'Year' },
+              { key: 'winCount', label: 'Win Count' }
+            ]"
+            [rows]="yearsWithMultipleWinners"
+          ></app-table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="text-left">Top 3 studios with winners</h1>
+          <app-table
+            [headers]="[
+              { key: 'name', label: 'Name' },
+              { key: 'winCount', label: 'Win Count' }
+            ]"
+            [rows]="topStudiosWithWinners"
+          ></app-table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-6 col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="text-left">
+            Producers with longest and shortest interval between wins
+          </h1>
+          <h2 class="text-left">Maximum</h2>
+          <app-table
+            [headers]="[
+              { key: 'producer', label: 'Producer' },
+              { key: 'interval', label: 'Interval' },
+              { key: 'previousWin', label: 'Previous Year' },
+              { key: 'followingWin', label: 'Following Year' }
+            ]"
+            [rows]="producersWithLongestInterval"
+          ></app-table>
+          <h2 class="text-left">Minimum</h2>
+          <app-table
+            [headers]="[
+              { key: 'producer', label: 'Producer' },
+              { key: 'interval', label: 'Interval' },
+              { key: 'previousWin', label: 'Previous Year' },
+              { key: 'followingWin', label: 'Following Year' }
+            ]"
+            [rows]="producersWithShortestInterval"
+          ></app-table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="text-left">List movie winners by year</h1>
+          <app-movie-list></app-movie-list>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

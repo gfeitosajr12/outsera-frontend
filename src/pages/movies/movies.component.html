@@ -1,0 +1,63 @@
+<div class="container-main mt-4">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h1 class="text-left mb-4">List Movies</h1>
+      <app-table
+        [headers]="[
+          { key: 'id', label: 'ID' },
+          { key: 'year', label: 'Year', filterType: 'text' },
+          { key: 'title', label: 'Title' },
+          {
+            key: 'winner',
+            label: 'Winner?',
+            filterType: 'select',
+            options: ['Yes/No', 'Yes', 'No']
+          }
+        ]"
+        [rows]="movies()"
+        [filters]="{ year: yearFilter(), winner: winnerFilter() }"
+        (filterChange)="updateFilters($event)"
+      ></app-table>
+
+      <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="currentPage() === 1">
+            <button class="page-link" (click)="changePage(1)">
+              <i class="bi bi-chevron-double-left"></i>
+            </button>
+          </li>
+          <li class="page-item" [class.disabled]="currentPage() === 1">
+            <button class="page-link" (click)="changePage(currentPage() - 1)">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+          </li>
+          <li
+            class="page-item"
+            *ngFor="let page of totalPages()"
+            [class.active]="page === currentPage()"
+          >
+            <button class="page-link" (click)="changePage(page)">
+              {{ page }}
+            </button>
+          </li>
+          <li
+            class="page-item"
+            [class.disabled]="currentPage() === totalPages().length"
+          >
+            <button class="page-link" (click)="changePage(currentPage() + 1)">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </li>
+          <li
+            class="page-item"
+            [class.disabled]="currentPage() === totalPages().length"
+          >
+            <button class="page-link" (click)="changePage(totalPages().length)">
+              <i class="bi bi-chevron-double-right"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>

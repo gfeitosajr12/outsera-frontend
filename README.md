@@ -1,27 +1,48 @@
-# App
+# Outsera Movies App
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.6.
+## Descrição
 
-## Development server
+Este projeto é uma aplicação Angular que consome uma API de filmes para exibir informações como vencedores de prêmios, estúdios com mais vitórias e intervalos de vitórias de produtores. A aplicação é responsiva e inclui funcionalidades como filtros e paginação.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Estrutura do Projeto
 
-## Code scaffolding
+```
+app/
+├── src/
+│   ├── app/                # Configurações principais da aplicação
+│   ├── pages/              # Páginas principais (Dashboard, Movies)
+│   ├── shared/             # Componentes e serviços compartilhados
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Funcionalidades
 
-## Build
+- Listagem de filmes com filtros por ano e status de vencedor.
+- Exibição de estúdios com mais vitórias.
+- Intervalos máximos e mínimos de vitórias de produtores.
+- Responsividade para diferentes tamanhos de tela.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Scripts Disponíveis
 
-## Running unit tests
+- `npm start`: Inicia o servidor de desenvolvimento.
+- `npm run build`: Gera a build de produção.
+- `npm test`: Executa os testes unitários com Jest.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Configuração e Execução
 
-## Running end-to-end tests
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm start
+   ```
+3. Acesse a aplicação em `http://localhost:4200`.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Testes
 
-## Further help
+Os testes unitários estão configurados com Jest. Para executá-los, use:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm test
+```

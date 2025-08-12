@@ -1,0 +1,33 @@
+<div class="mb-3">
+  <div class="input-group">
+    <input
+      type="number"
+      class="form-control"
+      placeholder="Search by year"
+      [(ngModel)]="searchYear"
+      aria-label="Search by year"
+    />
+    <button
+      class="btn btn-primary"
+      type="button"
+      (click)="fetchMoviesByYear(searchYear)"
+    >
+      <i class="bi bi-search"></i>
+    </button>
+  </div>
+</div>
+
+<app-table
+  [headers]="[
+    { key: 'id', label: 'Id' },
+    { key: 'year', label: 'Year' },
+    { key: 'title', label: 'Title' }
+  ]"
+  [rows]="movies"
+></app-table>
+
+@if (!validYear) {
+<div class="alert alert-danger" role="alert">
+  Please enter a valid year between 1900 and the current year.
+</div>
+}

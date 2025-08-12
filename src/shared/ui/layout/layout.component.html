@@ -1,0 +1,44 @@
+<div class="layout">
+  <header class="header">
+    <nav class="navbar" [ngClass]="{ 'navbar-expand-md': isSidebarActive }">
+      <h1>Frontend Angular Test</h1>
+      <button
+        class="navbar-toggler bg-light"
+        type="button"
+        (click)="toggleSidebar()"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </nav>
+  </header>
+  <div class="main-content">
+    <aside class="sidebar" [class.hidden]="!isSidebarActive">
+      <nav>
+        <ul>
+          <li>
+            <a
+              routerLink="/dashboard"
+              (click)="closeSidebarOnSmallResolution()"
+              routerLinkActive="active"
+              >Dashboard</a
+            >
+          </li>
+          <li>
+            <a
+              routerLink="/movies"
+              (click)="closeSidebarOnSmallResolution()"
+              routerLinkActive="active"
+              >List</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </div>
+</div>

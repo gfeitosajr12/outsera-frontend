@@ -1,1 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
+
+$primary-color: #007bff;
+$secondary-color: #6c757d;
+$font-size-base: 16px;
+
+body {
+  font-size: $font-size-base;
+  color: $secondary-color;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}

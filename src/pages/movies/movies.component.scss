@@ -1,0 +1,32 @@
+.container-main {
+  margin-top: 20px;
+  padding: 0 15px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.pagination {
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page-link {
+    font-size: 14px;
+    padding: 5px;
+  }
+}
