@@ -6,11 +6,10 @@ import { TableComponent } from '../../shared/ui/table/table.component';
 import { MovieListComponent } from './ui/movie-list/movie-list.component';
 
 @Component({
-  selector: 'app-dashboard',
-  standalone: true,
-  imports: [CommonModule, TableComponent, MovieListComponent],
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss'],
+    selector: 'app-dashboard',
+    imports: [CommonModule, TableComponent, MovieListComponent],
+    templateUrl: './dashboard.component.html',
+    styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
   yearsWithMultipleWinners: { year: number; winCount: number }[] = [];
