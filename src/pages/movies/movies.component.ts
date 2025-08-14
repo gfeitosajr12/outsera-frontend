@@ -5,11 +5,10 @@ import { Movie, MoviesService } from '../../shared/api/movies.service';
 import { TableComponent } from '../../shared/ui/table/table.component';
 
 @Component({
-  selector: 'app-movies',
-  standalone: true,
-  imports: [CommonModule, TableComponent],
-  templateUrl: './movies.component.html',
-  styleUrls: ['./movies.component.scss'],
+    selector: 'app-movies',
+    imports: [CommonModule, TableComponent],
+    templateUrl: './movies.component.html',
+    styleUrls: ['./movies.component.scss']
 })
 export class MoviesComponent implements OnInit {
   movies: WritableSignal<Movie[]> = signal([]);

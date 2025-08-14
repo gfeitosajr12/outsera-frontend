@@ -5,11 +5,10 @@ import { Movie, MoviesService } from '../../../../shared/api/movies.service';
 import { TableComponent } from '../../../../shared/ui/table/table.component';
 
 @Component({
-  selector: 'app-movie-list',
-  standalone: true,
-  imports: [CommonModule, TableComponent, FormsModule],
-  templateUrl: './movie-list.component.html',
-  styleUrls: ['./movie-list.component.scss'],
+    selector: 'app-movie-list',
+    imports: [CommonModule, TableComponent, FormsModule],
+    templateUrl: './movie-list.component.html',
+    styleUrls: ['./movie-list.component.scss']
 })
 export class MovieListComponent {
   searchYear: string = '';
