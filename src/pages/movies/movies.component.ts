@@ -5,10 +5,10 @@ import { Movie, MoviesService } from '../../shared/api/movies.service';
 import { TableComponent } from '../../shared/ui/table/table.component';
 
 @Component({
-    selector: 'app-movies',
-    imports: [CommonModule, TableComponent],
-    templateUrl: './movies.component.html',
-    styleUrls: ['./movies.component.scss']
+  selector: 'app-movies',
+  imports: [CommonModule, TableComponent],
+  templateUrl: './movies.component.html',
+  styleUrls: ['./movies.component.scss'],
 })
 export class MoviesComponent implements OnInit {
   movies: WritableSignal<Movie[]> = signal([]);
@@ -22,6 +22,9 @@ export class MoviesComponent implements OnInit {
   constructor(private readonly moviesService: MoviesService) {}
 
   ngOnInit(): void {
+    this.filterSubject.pipe(debounceTime(500)).subscribe((filters) => {
+      this.applyFilters(filters);
+    });
     this.loadMovies(this.currentPage());
   }
 
@@ -31,7 +34,6 @@ export class MoviesComponent implements OnInit {
       size: this.pageSize,
       ...filters,
     };
-
     this.moviesService.getMovies(params).subscribe({
       next: (response) => {
         this.movies.set(
@@ -84,9 +86,6 @@ export class MoviesComponent implements OnInit {
       this.winnerFilter.set('Yes/No');
     }
     this.filterSubject.next(filters);
-    this.filterSubject.pipe(debounceTime(500)).subscribe((filters) => {
-      this.applyFilters(filters);
-    });
   }
 
   applyFilters(filters: Record<string, string>): void {
