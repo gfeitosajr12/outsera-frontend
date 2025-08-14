@@ -4,6 +4,8 @@
 
 Este projeto é uma aplicação Angular que consome uma API de filmes para exibir informações como vencedores de prêmios, estúdios com mais vitórias e intervalos de vitórias de produtores. A aplicação é responsiva e inclui funcionalidades como filtros e paginação.
 
+Versão node utilizada: v20.19.4
+
 ## Estrutura do Projeto
 
 ```
